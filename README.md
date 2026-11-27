@@ -16,6 +16,7 @@
 [![Crates.io](https://img.shields.io/crates/v/cargo-declared.svg)](https://crates.io/crates/cargo-declared)
 [![Docs.rs](https://docs.rs/cargo-declared/badge.svg)](https://docs.rs/cargo-declared)
 [![License](https://img.shields.io/crates/l/cargo-declared.svg)](LICENSE)
+[![CI](https://github.com/CromboJambo/cargo-declared/actions/workflows/rust.yml/badge.svg)](https://github.com/CromboJambo/cargo-declared/actions/workflows/rust.yml)
 
 Audit the gap between declared and compiled dependencies.
 
