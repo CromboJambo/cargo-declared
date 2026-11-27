@@ -12,12 +12,16 @@
 ██║  ██║██╔══╝  ██║     ██║     ██╔══██║██╔══██╗██╔══╝  ██║  ██║
 ██████╔╝███████╗╚██████╗███████╗██║  ██║██║  ██║███████╗██████╔╝
 ╚═════╝ ╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═════╝ 
-```                                                                
+```                                                               
 [![Crates.io](https://img.shields.io/crates/v/cargo-declared.svg)](https://crates.io/crates/cargo-declared)
 [![Docs.rs](https://docs.rs/cargo-declared/badge.svg)](https://docs.rs/cargo-declared)
 [![License](https://img.shields.io/crates/l/cargo-declared.svg)](LICENSE)
 
 Audit the gap between declared and compiled dependencies.
+
+---
+
+**Contact**: [projects@crombo.dev](mailto:projects@crombo.dev) · **Security**: [Private vulnerability reporting](https://github.com/CromboJambo/cargo-declared/security/advisories/new)
 
 ## What it does
 
@@ -126,3 +130,7 @@ Example:
 ```bash
 cargo declared --json | mirror-log add --source cargo-declared
 ```
+
+## Discussions
+
+Discussions open when there is enough signal from users to justify the thread. If you have a use case that does not fit an issue, or want to explore a feature direction before committing to it, say so — that is how threads start.

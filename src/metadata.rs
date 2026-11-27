@@ -60,11 +60,7 @@ pub fn parse_metadata(path: Option<PathBuf>) -> Result<ParsedMetadata> {
         })
         .unwrap_or_default();
 
-    let declared_deps: Vec<_> = root_pkg
-        .dependencies
-        .iter()
-        .map(map_declared_dep)
-        .collect();
+    let declared_deps: Vec<_> = root_pkg.dependencies.iter().map(map_declared_dep).collect();
 
     let declared_dep_ids = root_pkg
         .dependencies

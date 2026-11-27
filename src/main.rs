@@ -7,29 +7,29 @@ use std::path::PathBuf;
 #[command(name = "cargo-declared")]
 #[command(about = "Audit the gap between declared and compiled dependencies", long_about = None)]
 struct Cli {
-    /// Path to the Cargo.toml file
+    /// Path to the Cargo.toml file or project directory
     #[arg(short, long, value_name = "PATH")]
     path: Option<PathBuf>,
 
     /// Output in JSON format
     #[arg(short, long)]
     json: bool,
-
-    /// Output in semantic-enhanced JSON format with tags and confidence scores
-    #[arg(long)]
-    json_semantic: bool,
 }
 
 fn main() {
-    let cli = Cli::parse();
+    // Support `cargo declared` subcommand form: cargo passes "declared" as argv[1]
+    let args: Vec<String> = std::env::args().collect();
+    let args = if args.get(1).map(String::as_str) == Some("declared") {
+        &args[1..]
+    } else {
+        &args[..]
+    };
+    let cli = Cli::parse_from(args);
 
-    let result = match (cli.json, cli.json_semantic) {
-        (true, false) => run_json(cli.path),
-        (false, true) => run_semantic_json(cli.path),
-        (true, true) => Err(Error::Custom(
-            "Cannot use both --json and --json-semantic".to_string(),
-        )),
-        (false, false) => run_human(cli.path),
+    let result = if cli.json {
+        run_json(cli.path)
+    } else {
+        run_human(cli.path)
     };
 
     match result {
@@ -56,11 +56,4 @@ fn run_json(path: Option<PathBuf>) -> Result<String, Error> {
         CargoDeclared::new().with_path(path)
     });
     tool.run_json()
-}
-
-fn run_semantic_json(path: Option<PathBuf>) -> Result<String, Error> {
-    let tool = path.map_or_else(CargoDeclared::new, |path| {
-        CargoDeclared::new().with_path(path)
-    });
-    tool.run_semantic_json()
 }
