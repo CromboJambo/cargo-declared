@@ -6,3 +6,6 @@ edition = "2021"
 [dependencies]
 shared = { path = "shared-0.1.0" }
 shared-0.2 = { path = "shared-0.2.0" }
+
+[package.metadata.cargo-machete]
+ignored = ["shared", "shared-0.2", "shared-0"]

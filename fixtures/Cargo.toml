@@ -6,3 +6,6 @@ edition = "2021"
 [dependencies]
 direct = { path = "direct" }
 unused = { path = "unused", optional = true }
+
+[package.metadata.cargo-machete]
+ignored = ["direct", "unused"]
